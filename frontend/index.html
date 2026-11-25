@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>YAXIS. Websites shipped in days, not months.</title>
-  <meta name="description" content="A small studio that builds websites, shipped in days." />
+  <title>YAXIS. We build websites that sell.</title>
+  <meta name="description" content="A web studio that designs, builds and supports online stores and websites." />
   <link rel="canonical" href="https://yaxxis.vercel.app/" />
 
-  <meta property="og:title" content="YAXIS. Websites shipped in days, not months." />
-  <meta property="og:description" content="A small studio that builds websites, shipped in days." />
+  <meta property="og:title" content="YAXIS. We build websites that sell." />
+  <meta property="og:description" content="A web studio that designs, builds and supports online stores and websites." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yaxxis.vercel.app/" />
   <meta property="og:locale" content="en" />
@@ -16,6 +16,10 @@
     <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="theme-color" content="#0a0a0a" />
+  <script>
+    // Apply saved theme before first paint; dark is the default.
+    try { if (localStorage.getItem('yaxis-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
 
   <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c8ff00'/><text x='16' y='22' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%230a0a0a'>Y</text></svg>" />
 
@@ -32,8 +36,9 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=91eecb368756" />
   <link rel="stylesheet" href="/assets/css/components.css?v=91eecb368756" />
   <link rel="stylesheet" href="/assets/css/sections.css?v=91eecb368756" />
+  <link rel="stylesheet" href="/assets/css/cursor.css?v=91eecb368756" />
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"YAXIS","url":"https://yaxis.lodev.store","email":"yas00mlk@gmail.com","description":"A small studio that builds websites, shipped in days.","sameAs":[]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"YAXIS","url":"https://yaxis.lodev.store","email":"yas00mlk@gmail.com","description":"A web studio that designs, builds and supports online stores and websites.","sameAs":[]}</script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -77,11 +82,20 @@
           AR        </a>
           </div>
 
+    <button class="nav-theme" type="button" aria-label="Switch light / dark" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+    </button>
+
     <a class="nav-wa"
        href="https://wa.me/213542636614?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%D8%8C%0D%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Book on WhatsApp">
+       aria-label="Start a project">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
         <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.5c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.3c-.9-1.5-1.4-3.2-1.4-5 0-5.2 4.3-9.4 9.5-9.4 2.5 0 4.9 1 6.7 2.8 1.8 1.8 2.8 4.2 2.8 6.7-.1 5.2-4.3 9.4-9.6 9.4"/>
       </svg>
@@ -131,14 +145,14 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
     <h1>
-      <span class="hero-word"><span>Websites,</span></span>
-      <span class="hero-word"><span>shipped</span></span>
-      <span class="hero-word"><span>in days.</span></span>
+      <span class="hero-word"><span>We build</span></span>
+      <span class="hero-word"><span>websites</span></span>
+      <span class="hero-word"><span>that sell</span></span>
     </h1>
-    <p class="hero-sub">We help founders launch websites in days, not months. One WhatsApp thread, one live site.</p>
+    <p class="hero-sub">From design and development to launch and long-term support, we build online stores and websites engineered to grow your business</p>
     <div class="hero-ctas">
       <a href="https://wa.me/213542636614?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%D8%8C%0D%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Start Building      </a>
+        Start a project      </a>
       <a href="#work" class="btn btn-secondary">
         See our work      </a>
     </div>
@@ -170,6 +184,7 @@
               <span class="marquee-item">Android Apps<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">SEO &amp; Performance<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">Maintenance &amp; Support<span class="marquee-sep" aria-hidden="true">·</span></span>
+              <span class="marquee-item">Management Systems<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">Websites<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">Ecommerce<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">Web Apps<span class="marquee-sep" aria-hidden="true">·</span></span>
@@ -179,6 +194,7 @@
               <span class="marquee-item">Android Apps<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">SEO &amp; Performance<span class="marquee-sep" aria-hidden="true">·</span></span>
               <span class="marquee-item">Maintenance &amp; Support<span class="marquee-sep" aria-hidden="true">·</span></span>
+              <span class="marquee-item">Management Systems<span class="marquee-sep" aria-hidden="true">·</span></span>
           </div>
   </div>
 </div>
@@ -189,33 +205,123 @@
 
     <h2 class="manifesto-headline">
       <span class="manifesto-words-row">
-        <span class="manifesto-word"><span class="word">Build.</span></span>
-        <span class="manifesto-word"><span class="word">Solve.</span></span>
-        <span class="manifesto-word"><span class="word">Deploy.</span></span>
-        <span class="manifesto-word"><span class="word">Grow.</span></span>
+        <span class="manifesto-word"><span class="word">Build</span></span>
+        <span class="manifesto-word"><span class="word">Solve</span></span>
+        <span class="manifesto-word"><span class="word">Deploy</span></span>
+        <span class="manifesto-word"><span class="word">Grow</span></span>
       </span>
     </h2>
 
-    <span class="manifesto-tagline">No committees. No 30-slide briefs. One site, one deadline.</span>
+    <span class="manifesto-tagline">No committees. No 30-slide briefs. One site, built right</span>
 
     <div class="manifesto-grid">
       <div class="manifesto-cell">
         <span class="manifesto-cell-num">01.</span>
-        <p class="manifesto-cell-text">Build the live site.</p>
+        <p class="manifesto-cell-text">Build the live site</p>
       </div>
       <div class="manifesto-cell">
         <span class="manifesto-cell-num">02.</span>
-        <p class="manifesto-cell-text">Solve the conversion gaps.</p>
+        <p class="manifesto-cell-text">Solve the conversion gaps</p>
       </div>
       <div class="manifesto-cell">
         <span class="manifesto-cell-num">03.</span>
-        <p class="manifesto-cell-text">Deploy in days, not months.</p>
+        <p class="manifesto-cell-text">Deploy with confidence</p>
       </div>
       <div class="manifesto-cell">
         <span class="manifesto-cell-num">04.</span>
-        <p class="manifesto-cell-text">Grow with the studio behind it.</p>
+        <p class="manifesto-cell-text">Grow with the studio behind it</p>
       </div>
     </div>
+  </div>
+</section>
+      <section class="section services" id="services">
+  <div class="section-inner">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">What we build</h2>
+    <p class="section-subtitle services-subtitle">From a single landing page to a full store with an app. One studio, every piece</p>
+
+    <ul class="services-grid">
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg>
+            <span class="service-num">01</span>
+          </div>
+          <h3 class="service-name">Websites</h3>
+          <p class="service-desc">Fast, clean sites that explain your business and bring in clients</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+            <span class="service-num">02</span>
+          </div>
+          <h3 class="service-name">Ecommerce</h3>
+          <p class="service-desc">Online stores with cash-on-delivery, shipping and order tracking built in</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="service-num">03</span>
+          </div>
+          <h3 class="service-name">Web Apps</h3>
+          <p class="service-desc">Dashboards, booking systems and the tools your team relies on</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg>
+            <span class="service-num">04</span>
+          </div>
+          <h3 class="service-name">Custom Software</h3>
+          <p class="service-desc">Software shaped around how your business actually works</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 14h6M10 17h4"/></svg>
+            <span class="service-num">05</span>
+          </div>
+          <h3 class="service-name">Landing Pages</h3>
+          <p class="service-desc">One focused page for a product or campaign, built to convert</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            <span class="service-num">06</span>
+          </div>
+          <h3 class="service-name">Mobile Apps</h3>
+          <p class="service-desc">Apps that put your store or service in your customers&#039; pockets</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v7a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-7z"/><path d="M7 10a5 5 0 0 1 10 0M9 6 8 4M15 6l1-2M4 11v5M20 11v5M10 18v3M14 18v3"/></svg>
+            <span class="service-num">07</span>
+          </div>
+          <h3 class="service-name">Android Apps</h3>
+          <p class="service-desc">Native Android apps, published on Google Play</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 12l2-2 2 2 2-3"/></svg>
+            <span class="service-num">08</span>
+          </div>
+          <h3 class="service-name">SEO &amp; Performance</h3>
+          <p class="service-desc">Faster pages and better Google rankings, so customers find you</p>
+        </li>
+              <li class="service-card">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+            <span class="service-num">09</span>
+          </div>
+          <h3 class="service-name">Maintenance &amp; Support</h3>
+          <p class="service-desc">Updates, fixes and hosting care long after launch</p>
+        </li>
+              <li class="service-card service-card-wide">
+          <div class="service-card-top">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            <span class="service-num">10</span>
+          </div>
+          <h3 class="service-name">Management Systems</h3>
+          <p class="service-desc">Custom ERP, CRM, stock and order management built around how your business runs</p>
+        </li>
+          </ul>
   </div>
 </section>
             <section class="showcase-row" id="work">
@@ -224,25 +330,25 @@
       <div class="section-label">Portfolio</div>
       <h2 class="section-title">Sites shipped</h2>
     </div>
-    <p class="section-subtitle showcase-head-right">Live websites filmed in their final state. Drag to read.</p>
+    <p class="section-subtitle showcase-head-right">Live websites filmed in their final state. Drag to read</p>
   </div>
 
   <div class="showcase-scroller" data-showcase-scroller>
     <div class="showcase-track">
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/kiwi/" target="_blank" rel="noopener noreferrer" aria-label="Kiwi">
-            <img src="/uploads/1000050070-b5f2a6.jpg"
-                 alt="Kiwi screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Kiwi</span> - Medical</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/1000050070-b5f2a6.jpg"
+                   alt="Kiwi screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Medical</span>
-              
-            </div>
-            <h3 class="project-scene-name">Kiwi</h3>
-            <p class="project-scene-client">Abdou</p>
-            <p class="project-scene-desc">متجر الكتروني لبيع الملابس الطبية</p>
+            <p class="project-scene-desc" dir="auto">متجر الكتروني لبيع الملابس الطبية</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/kiwi/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -250,18 +356,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/acc/" target="_blank" rel="noopener noreferrer" aria-label="Skypro">
-            <img src="/uploads/1000050066-8f7a5f.jpg"
-                 alt="Skypro screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Skypro</span> - Tech</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/1000050066-8f7a5f.jpg"
+                   alt="Skypro screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Tech</span>
-              
-            </div>
-            <h3 class="project-scene-name">Skypro</h3>
-            <p class="project-scene-client">Yassime</p>
-            <p class="project-scene-desc">متجر الكتروني لبيع مستلزمات الهواتف والكمبيوتر</p>
+            <p class="project-scene-desc" dir="auto">متجر الكتروني لبيع مستلزمات الهواتف والكمبيوتر</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/acc/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -269,18 +375,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/crio/" target="_blank" rel="noopener noreferrer" aria-label="Bioivoria">
-            <img src="/uploads/1000049753-e208ae.jpg"
-                 alt="Bioivoria screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Bioivoria</span> - Cosmetics</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/1000049753-e208ae.jpg"
+                   alt="Bioivoria screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Cosmetics</span>
-              
-            </div>
-            <h3 class="project-scene-name">Bioivoria</h3>
-            <p class="project-scene-client">Lina</p>
-            <p class="project-scene-desc">متجر الكتروني لبيع مستلزمات العناية بالبشرة</p>
+            <p class="project-scene-desc" dir="auto">متجر الكتروني لبيع مستلزمات العناية بالبشرة</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/crio/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -288,18 +394,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/gsmsed/" target="_blank" rel="noopener noreferrer" aria-label="Gsm Arena">
-            <img src="/uploads/1000050067-595468.jpg"
-                 alt="Gsm Arena screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Gsm Arena</span> - Tech</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/1000050067-595468.jpg"
+                   alt="Gsm Arena screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Tech</span>
-              
-            </div>
-            <h3 class="project-scene-name">Gsm Arena</h3>
-            <p class="project-scene-client">Louay</p>
-            <p class="project-scene-desc">موقع إلكتروني لبيع الهواتف</p>
+            <p class="project-scene-desc" dir="auto">موقع إلكتروني لبيع الهواتف</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/gsmsed/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -307,18 +413,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/matchup/" target="_blank" rel="noopener noreferrer" aria-label="MatchUp">
-            <img src="/uploads/1000050103-90675c.jpg"
-                 alt="MatchUp screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">MatchUp</span> - Kids Games</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/1000050103-90675c.jpg"
+                   alt="MatchUp screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Kids Games</span>
-              
-            </div>
-            <h3 class="project-scene-name">MatchUp</h3>
-            <p class="project-scene-client">Reda</p>
-            <p class="project-scene-desc">موقع الكتروني لبيع الألعاب</p>
+            <p class="project-scene-desc" dir="auto">موقع الكتروني لبيع الألعاب</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/matchup/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -326,18 +432,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/khalta/" target="_blank" rel="noopener noreferrer" aria-label="Khalta">
-            <img src="/uploads/1000052162-e7443e.jpg"
-                 alt="Khalta screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Khalta</span> - Herbs</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/1000052162-e7443e.jpg"
+                   alt="Khalta screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Herbs</span>
-              
-            </div>
-            <h3 class="project-scene-name">Khalta</h3>
-            <p class="project-scene-client">Mohamed</p>
-            <p class="project-scene-desc">متجر الكتروني لبيع الخلطات والأعشاب</p>
+            <p class="project-scene-desc" dir="auto">متجر الكتروني لبيع الخلطات والأعشاب</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/khalta/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -345,18 +451,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/lameabeauty/" target="_blank" rel="noopener noreferrer" aria-label="lameabeauty">
-            <img src="/uploads/Screenshot-from-2026-09-08-13-25-30-a2dcbf.png"
-                 alt="lameabeauty screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">lameabeauty</span> - Cosmitics and Makeup</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/Screenshot-from-2026-09-08-13-25-30-a2dcbf.png"
+                   alt="lameabeauty screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Cosmitics and Makeup</span>
-              
-            </div>
-            <h3 class="project-scene-name">lameabeauty</h3>
-            <p class="project-scene-client">lamea</p>
-            <p class="project-scene-desc">متجر إلكتروني يبيع مستحضرات مكياج عالية الجودة.</p>
+            <p class="project-scene-desc" dir="auto">متجر إلكتروني يبيع مستحضرات مكياج عالية الجودة</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/lameabeauty/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -364,18 +470,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/aminalaboukh/" target="_blank" rel="noopener noreferrer" aria-label="amina">
-            <img src="/uploads/Screenshot-from-2026-09-27-04-58-13-5bacc7.png"
-                 alt="amina screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">amina</span> - Bags &amp; Accessories</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/Screenshot-from-2026-09-27-04-58-13-5bacc7.png"
+                   alt="amina screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Bags &amp; Accessories</span>
-              
-            </div>
-            <h3 class="project-scene-name">amina</h3>
-            <p class="project-scene-client">amina</p>
-            <p class="project-scene-desc">متجر إلكتروني متخصص في بيع الحقائب والإكسسوارات، مع تجربة تسوق سهلة لعرض المنتجات واستقبال الطلبات.</p>
+            <p class="project-scene-desc" dir="auto">متجر إلكتروني متخصص في بيع الحقائب والإكسسوارات، مع تجربة تسوق سهلة لعرض المنتجات واستقبال الطلبات</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/aminalaboukh/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -383,18 +489,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/bio-coconelle/" target="_blank" rel="noopener noreferrer" aria-label="Bio Coconelle">
-            <img src="/uploads/Screenshot-from-2026-09-27-04-59-59-fa7503.png"
-                 alt="Bio Coconelle screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Bio Coconelle</span> - Beauty &amp; Hair Care</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/Screenshot-from-2026-09-27-04-59-59-fa7503.png"
+                   alt="Bio Coconelle screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Beauty &amp; Hair Care</span>
-              
-            </div>
-            <h3 class="project-scene-name">Bio Coconelle</h3>
-            <p class="project-scene-client">darine</p>
-            <p class="project-scene-desc">مجموعة متنوعة من المنتجات مع تجربة تسوق إلكترونية سهلة</p>
+            <p class="project-scene-desc" dir="auto">مجموعة متنوعة من المنتجات مع تجربة تسوق إلكترونية سهلة</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/bio-coconelle/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -402,18 +508,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/digital/" target="_blank" rel="noopener noreferrer" aria-label="moh Digital">
-            <img src="/uploads/Screenshot-from-2026-09-27-05-06-33-58a8c4.png"
-                 alt="moh Digital screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">moh Digital</span> - Digital Subscriptions</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/Screenshot-from-2026-09-27-05-06-33-58a8c4.png"
+                   alt="moh Digital screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Digital Subscriptions</span>
-              
-            </div>
-            <h3 class="project-scene-name">moh Digital</h3>
-            <p class="project-scene-client">mohamed</p>
-            <p class="project-scene-desc">متجر إلكتروني متخصص في بيع الاشتراكات الرقمية</p>
+            <p class="project-scene-desc" dir="auto">متجر إلكتروني متخصص في بيع الاشتراكات الرقمية</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/digital/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -421,18 +527,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/tmp/" target="_blank" rel="noopener noreferrer" aria-label="عالم الغيار | ALM ALGHIAR">
-            <img src="/uploads/Screenshot-from-2026-09-27-05-08-39-d4e10f.png"
-                 alt="عالم الغيار | ALM ALGHIAR screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">عالم الغيار | ALM ALGHIAR</span> - Automotive Parts</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/Screenshot-from-2026-09-27-05-08-39-d4e10f.png"
+                   alt="عالم الغيار | ALM ALGHIAR screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">Automotive Parts</span>
-              
-            </div>
-            <h3 class="project-scene-name">عالم الغيار | ALM ALGHIAR</h3>
-            <p class="project-scene-client">noufel</p>
-            <p class="project-scene-desc">متجر إلكتروني متخصص في قطع غيار السيارات الصينية والهندية الأصلية، مع مجموعة واسعة من المنتجات والعلامات التجارية وخدمة التوصيل إلى جميع الولايات.</p>
+            <p class="project-scene-desc" dir="auto">متجر إلكتروني متخصص في قطع غيار السيارات الصينية والهندية الأصلية، مع مجموعة واسعة من المنتجات والعلامات التجارية وخدمة التوصيل إلى جميع الولايات</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/tmp/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -440,18 +546,18 @@
         </article>
               <article class="project-scene">
           <a class="project-scene-image" href="https://yassine.lodev.store/Zerdi/" target="_blank" rel="noopener noreferrer" aria-label="Zerdi">
-            <img src="/uploads/Screenshot-from-2026-09-27-05-09-55-2ec460.png"
-                 alt="Zerdi screenshot"
-                 loading="lazy" />
+            <span class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url" dir="auto"><span class="browser-url-name">Zerdi</span> - E-commerce</span>
+            </span>
+            <span class="browser-view">
+              <img src="/uploads/Screenshot-from-2026-09-27-05-09-55-2ec460.png"
+                   alt="Zerdi screenshot"
+                   loading="lazy" />
+            </span>
           </a>
           <div class="project-scene-body">
-            <div class="project-scene-meta">
-              <span class="project-scene-industry">E-commerce</span>
-              
-            </div>
-            <h3 class="project-scene-name">Zerdi</h3>
-            <p class="project-scene-client">zakaria</p>
-            <p class="project-scene-desc">متجر إلكتروني بسيط لبيع المنتجات عبر الإنترنت.</p>
+            <p class="project-scene-desc" dir="auto">متجر إلكتروني بسيط لبيع المنتجات عبر الإنترنت</p>
             <a class="project-scene-cta" href="https://yassine.lodev.store/Zerdi/" target="_blank" rel="noopener noreferrer">
               View live              <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -464,67 +570,75 @@
   <div class="section-inner">
     <div class="section-label">Process</div>
     <h2 class="section-title">The real workflow</h2>
-    <p class="section-subtitle">No committees. No 30-slide briefs. One WhatsApp thread, one site shipped in the period we agreed.</p>
+    <p class="section-subtitle">No committees. No 30-slide briefs. A clear, documented process from first message to long-term support</p>
 
     <div class="process-list">
-              <li class="process-step" >
+                      <li class="process-step">
           <span class="process-step-num">01</span>
           <div>
             <h3 class="process-step-title">Scope the work</h3>
-            <p class="process-step-text">We agree on what the site needs to do, who it is for, and what success looks like. No 40-slide brief. Just one focused conversation.</p>
+            <p class="process-step-text">We agree on what the site needs to do, who it is for, and what success looks like. No 40-slide brief. Just one focused conversation</p>
           </div>
-                  </li>
-              <li class="process-step" >
+        </li>
+                              <li class="process-step">
           <span class="process-step-num">02</span>
           <div>
             <h3 class="process-step-title">Reserve the slot</h3>
-            <p class="process-step-text">A deposit holds your spot in the queue. We start building once it is in.</p>
+            <p class="process-step-text">A deposit holds your spot in the queue. We start building once it is in</p>
           </div>
-                  </li>
-              <li class="process-step" >
+        </li>
+                              <li class="process-step">
           <span class="process-step-num">03</span>
           <div>
-            <h3 class="process-step-title">Build in the period we agreed</h3>
-            <p class="process-step-text">Design, build, and content. I work in the timeframe we set up front. No surprise extensions, no scope creep.</p>
+            <h3 class="process-step-title">We build it</h3>
+            <p class="process-step-text">Design, development and content, built around your brand and your customers. You see progress at every stage, no surprises, no scope creep</p>
           </div>
-                  </li>
-              <li class="process-step" >
+        </li>
+                              <li class="process-step">
           <span class="process-step-num">04</span>
           <div>
             <h3 class="process-step-title">You review and give feedback</h3>
-            <p class="process-step-text">When the first version is ready, you take a real look. Send notes, not just a thumbs up. The site is shaped by what actually serves your visitors.</p>
+            <p class="process-step-text">When the first version is ready, you take a real look. Send notes, not just a thumbs up. The site is shaped by what actually serves your visitors</p>
           </div>
-                  </li>
-              <li class="process-step" >
+        </li>
+                              <li class="process-step">
           <span class="process-step-num">05</span>
           <div>
             <h3 class="process-step-title">Refinements</h3>
-            <p class="process-step-text">One focused round of revisions. We go through your notes together and the site gets sharper.</p>
+            <p class="process-step-text">One focused round of revisions. We go through your notes together and the site gets sharper</p>
           </div>
-                  </li>
-              <li class="process-step" >
+        </li>
+                              <li class="process-step">
           <span class="process-step-num">06</span>
           <div>
             <h3 class="process-step-title">Launch</h3>
-            <p class="process-step-text">You approve, pay the balance, and the site goes live. Clean handoff: domain, hosting, access, walkthrough.</p>
+            <p class="process-step-text">You approve, pay the balance, and the site goes live. Clean handoff: domain, hosting, access, walkthrough</p>
           </div>
-                  </li>
-              <li class="process-step process-step-featured" data-featured>
-          <span class="process-step-num">07</span>
-          <div>
-            <h3 class="process-step-title">period of technical support guaranteed</h3>
-            <p class="process-step-text">Any bug. Any hosting glitch. Any small change you forgot. We fix it for a full year after delivery, no extra charge.</p>
-          </div>
-                      <div class="process-step-featured-mark">
-              <span style="font-size:0.4em;letter-spacing:0.1em;color:var(--text-secondary);">Y</span>
-              <span class="process-step-featured-label">technical support</span>
+        </li>
+                              <li class="process-step process-step-featured" data-featured>
+          <div class="support-main">
+            <div class="support-head">
+              <svg class="support-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21 12 12 0 0 1 3.5 6 12 12 0 0 0 12 3"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="process-step-num">07</span>
             </div>
-                  </li>
+            <h3 class="process-step-title">Technical support, guaranteed</h3>
+            <p class="process-step-text">Any bug. Any hosting glitch. Any small change you forgot. We fix it for a full year after delivery, no extra charge</p>
+            <ul class="support-covers">
+              <li>Bug fixes</li>
+              <li>Hosting issues</li>
+            </ul>
           </div>
+          <div class="support-stat">
+            <span class="support-stat-num">1</span>
+            <span class="support-stat-unit">year</span>
+            <span class="support-stat-label">technical support</span>
+          </div>
+        </li>
+                  </div>
 
     <div class="process-ctas">
       <a href="https://wa.me/213542636614?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%D8%8C%0D%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Book on WhatsApp      </a>
+        Start a project      </a>
       <a href="#work" class="btn btn-secondary">
         See shipped sites      </a>
     </div>
@@ -532,11 +646,11 @@
 </section>
       <section class="footer-cta" id="contact">
   <div class="section-label">Order now</div>
-  <h2>Build something <em>worth seeing.</em></h2>
-  <p class="section-subtitle" style="margin-left:auto;margin-right:auto;margin-top:2rem;">Send us a message. We&#039;ll tell you whether the shape fits.</p>
+  <h2>Build something <em>worth seeing</em></h2>
+  <p class="section-subtitle footer-cta-body">Send us a message. We&#039;ll tell you whether the shape fits</p>
   <a href="https://wa.me/213542636614?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%D8%8C%0D%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
     Start Your Project  </a>
-  <p class="footer-cta-sub">Or email <a href="mailto:hello@yaxis.studio">hello@yaxis.studio</a>. We reply the same day, in business hours.</p>
+  <p class="footer-cta-sub">Or email <a href="mailto:hello@yaxis.studio">hello@yaxis.studio</a></p>
 </section>
     </main>
     <footer class="footer">
@@ -545,19 +659,20 @@
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
-      <a href="#process">Process</a>
       <a href="https://wa.me/213542636614?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%D8%8C%0D%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-        Book on WhatsApp      </a>
+        Start a project      </a>
       <a href="mailto:hello@yaxis.studio">hello@yaxis.studio</a>
     </div>
     <div class="footer-meta">
-      © 2026 YAXIS. Built in days. Edited in days. Shipped in days.    </div>
+      © 2026 YAXIS. Designed, built and supported with care    </div>
   </div>
 </footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/js/grid.js?v=91eecb368756" defer></script>
+  <script src="/assets/js/cursor.js?v=91eecb368756" defer></script>
   <script src="/assets/js/main.js?v=91eecb368756" defer></script>
   <script src="/assets/js/nav.js?v=91eecb368756" defer></script>
 </body>
