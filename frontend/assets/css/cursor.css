@@ -1,0 +1,181 @@
+/* cursor.css - YAXIS custom cursor (styles: ring, blob, glow).
+ * cursor.js injects .cursor-dot + .cursor-follower and sets html[data-cursor].
+ */
+
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+
+.cursor-dot,
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+
+.cursor-dot { z-index: 99999; }
+.cursor-follower { z-index: 99998; }
+
+html.cursor-visible .cursor-dot,
+html.cursor-visible .cursor-follower { opacity: 1; }
+
+/* "Drag" label shared by all styles over the showcase rail */
+.cursor-follower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bg-primary);
+}
+html.cursor-drag .cursor-follower::after { content: "Drag"; }
+html[dir="rtl"].cursor-drag .cursor-follower::after { content: "اسحب"; letter-spacing: 0; }
+
+/* ============================================================
+   1. RING - white dot (inverts what it passes) + trailing ring
+   ============================================================ */
+
+[data-cursor="ring"] .cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+[data-cursor="ring"] .cursor-follower {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+[data-cursor="ring"].cursor-hover .cursor-dot { width: 56px; height: 56px; }
+[data-cursor="ring"].cursor-hover .cursor-follower { width: 0; height: 0; border-color: transparent; }
+[data-cursor="ring"].cursor-down .cursor-dot { width: 4px; height: 4px; }
+
+[data-cursor="ring"].cursor-drag .cursor-dot { opacity: 0; }
+[data-cursor="ring"].cursor-drag .cursor-follower {
+  width: 84px;
+  height: 84px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   2. BLOB - one lime circle that blends with the page
+   ============================================================ */
+
+[data-cursor="blob"] .cursor-dot { width: 0; height: 0; }
+
+[data-cursor="blob"] .cursor-follower {
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  mix-blend-mode: difference;
+}
+
+[data-cursor="blob"].cursor-hover .cursor-follower { width: 72px; height: 72px; }
+[data-cursor="blob"].cursor-down .cursor-follower { width: 14px; height: 14px; }
+[data-cursor="blob"].cursor-hover.cursor-down .cursor-follower { width: 60px; height: 60px; }
+
+[data-cursor="blob"].cursor-drag .cursor-follower {
+  width: 90px;
+  height: 90px;
+  mix-blend-mode: normal;
+}
+
+/* ============================================================
+   3. GLOW - lime dot + slow soft spotlight
+   ============================================================ */
+
+[data-cursor="glow"] .cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+[data-cursor="glow"] .cursor-follower {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(200, 255, 0, 0.09) 0%, rgba(200, 255, 0, 0.03) 35%, transparent 70%);
+}
+
+[data-cursor="glow"].cursor-hover .cursor-dot {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 18px rgba(200, 255, 0, 0.35);
+}
+[data-cursor="glow"].cursor-down .cursor-dot { width: 3px; height: 3px; }
+
+[data-cursor="glow"].cursor-drag .cursor-dot {
+  width: 84px;
+  height: 84px;
+  background: var(--accent);
+  border: 0;
+}
+[data-cursor="glow"].cursor-drag .cursor-dot::after {
+  content: "Drag";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bg-primary);
+}
+html[dir="rtl"][data-cursor="glow"].cursor-drag .cursor-dot::after { content: "اسحب"; letter-spacing: 0; }
+[data-cursor="glow"].cursor-drag .cursor-follower::after { content: none; }
+
+/* ============================================================
+   Temporary style picker
+   ============================================================ */
+
+.cursor-picker {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  background: rgba(17, 17, 17, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.cursor-picker span { color: var(--text-muted); padding: 0 0.6rem; }
+
+.cursor-picker button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.cursor-picker button[aria-pressed="true"] { background: var(--accent); color: var(--bg-primary); }

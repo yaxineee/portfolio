@@ -87,7 +87,7 @@
     if (!words.length) return;
 
     // Set the initial dimmed state (the words "exist" but are barely visible)
-    gsap.set(words, { opacity: 0.1 });
+    gsap.set(words, { opacity: 0.3 });
 
     // Each word has its own ScrollTrigger with stagger built into
     // the start/end values. As the user scrolls, the first word
@@ -153,7 +153,7 @@
      6. h2 scroll reveal (gpt-taste)
      Every h2 fades up + slides into place as it enters the viewport.
      Words inside the h2 reveal sequentially as the user scrolls past
-     (opacity scrubs 0.1 → 1.0 with stagger).
+     (opacity scrubs 0.35 → 1.0 with stagger).
      ============================================================ */
   function initH2ScrubReveal() {
     if (typeof ScrollTrigger === 'undefined') return;
@@ -182,25 +182,37 @@
       //    (manifesto uses .manifesto-word, hero uses .hero-word, etc.)
       if (h2.querySelector('.bleed, .word, .manifesto-word, .hero-word')) return;
 
-      // 3) Per-word scrub: each word starts at opacity 0.1 and
-      //    scrubs to 1.0 sequentially as the user scrolls past.
-      const tmp = document.createElement('div');
-      tmp.innerHTML = h2.innerHTML;
-      const text = tmp.textContent.trim();
-      if (!text) return;
-
-      const words = text.split(/\s+/);
-      h2.innerHTML = '';
+      // 3) Per-word scrub: each word starts dimmed and scrubs to 1.0
+      //    sequentially as the user scrolls past. Inline wrappers such as
+      //    <em> are kept, so italic accent words fade like the rest.
+      if (!h2.textContent.trim()) return;
       const spans = [];
-      words.forEach((word) => {
-        const span = document.createElement('span');
-        span.textContent = word + ' ';
-        span.style.opacity = '0.1';
-        span.style.display = 'inline-block';
-        span.style.willChange = 'opacity';
-        h2.appendChild(span);
-        spans.push(span);
-      });
+      const splitInto = (source, target) => {
+        Array.from(source.childNodes).forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            node.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              // Real text node for spaces: trailing spaces inside inline-block spans collapse
+              if (/^\s+$/.test(part)) { target.appendChild(document.createTextNode(' ')); return; }
+              const span = document.createElement('span');
+              span.textContent = part;
+              span.style.opacity = '0.35';
+              span.style.display = 'inline-block';
+              span.style.willChange = 'opacity';
+              target.appendChild(span);
+              spans.push(span);
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const clone = node.cloneNode(false);
+            target.appendChild(clone);
+            splitInto(node, clone);
+          }
+        });
+      };
+      const frag = document.createDocumentFragment();
+      splitInto(h2, frag);
+      h2.innerHTML = '';
+      h2.appendChild(frag);
 
       spans.forEach((span, i) => {
         gsap.to(span, {
@@ -208,8 +220,8 @@
           ease: 'none',
           scrollTrigger: {
             trigger: h2,
-            start: `top ${90 - i * 4}%`,
-            end: `top ${60 - i * 4}%`,
+            start: `top ${92 - i * 3}%`,
+            end: `top ${75 - i * 3}%`,
             scrub: true,
           },
         });
@@ -221,6 +233,55 @@
      7. Project card enter animation
      Fade up as the card enters the viewport
      ============================================================ */
+  /* ============================================================
+     7b. Service cards - row-by-row stagger as they enter, icon pops
+     in just after its card. clearProps hands transform back to the
+     CSS hover lift once the entrance is done.
+     ============================================================ */
+  function initServicesEnter() {
+    if (typeof ScrollTrigger === 'undefined') return;
+    const cards = gsap.utils.toArray('.service-card');
+    if (!cards.length) return;
+
+    gsap.set(cards, { opacity: 0, y: 48, scale: 0.97 });
+
+    ScrollTrigger.batch(cards, {
+      start: 'top 88%',
+      once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.9,
+          ease: 'expo.out',
+          stagger: 0.07,
+          clearProps: 'transform,opacity',
+        });
+        gsap.from(batch.map((c) => c.querySelector('.service-icon')), {
+          opacity: 0,
+          scale: 0.6,
+          rotate: -12,
+          duration: 0.7,
+          delay: 0.15,
+          ease: 'back.out(1.6)',
+          stagger: 0.07,
+          clearProps: 'transform,opacity',
+        });
+      },
+    });
+
+    // Spotlight that follows the pointer inside each card (desktop only)
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    cards.forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   function initProjectEnter() {
     if (typeof ScrollTrigger === 'undefined') return;
     const cards = document.querySelectorAll('.project-scene');
@@ -377,6 +438,7 @@
     initProcess();
     initH2ScrubReveal();
     initProjectEnter();
+    initServicesEnter();
     initStatCounters();
     initDragScroll();
 

@@ -39,8 +39,8 @@
   /* --- Spacing --- */
   --container-max: 1280px;
   --container-px:  24px;
-  --section-py:    8rem;
-  --section-py-md: 10rem;
+  --section-py:    4rem;
+  --section-py-md: 6rem;
 
   /* --- Motion --- */
   --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
@@ -63,4 +63,25 @@
   :root {
     --container-px: 40px;
   }
+}
+
+/* --- Light theme (dark is default; toggled via html[data-theme]) --- */
+[data-theme="light"] {
+  --bg-primary:    #f6f6f3;
+  --bg-card:       #ffffff;
+  --bg-card-alt:   #efefeb;
+  --bg-elev:       #e8e8e3;
+
+  --text-primary:   #0a0a0a;
+  --text-secondary: #5c5c5c;
+  --text-muted:     #8a8a8a;
+
+  --accent:         #5f8a00;
+  --accent-dim:     #5f8a0022;
+  --accent-glow:    #5f8a0044;
+
+  --border:         rgba(0, 0, 0, 0.08);
+  --border-strong:  rgba(0, 0, 0, 0.16);
+
+  color-scheme: light;
 }

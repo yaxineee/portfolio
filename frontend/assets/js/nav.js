@@ -94,14 +94,43 @@
     });
   }
 
+  /* ============================================================
+     3. Light / dark toggle (dark default, saved per visitor)
+     ============================================================ */
+  function initThemeToggle() {
+    const btn = document.querySelector('.nav-theme');
+    if (!btn) return;
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    function apply(theme) {
+      if (theme === 'light') root.dataset.theme = 'light';
+      else delete root.dataset.theme;
+      btn.setAttribute('aria-pressed', String(theme === 'light'));
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f6f3' : '#0a0a0a');
+    }
+
+    apply(root.dataset.theme === 'light' ? 'light' : 'dark');
+
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.classList.add('theme-switching');
+      apply(next);
+      try { localStorage.setItem('yaxis-theme', next); } catch (e) {}
+      setTimeout(() => root.classList.remove('theme-switching'), 450);
+    });
+  }
+
   /* Init */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initNavReveal();
       initBurger();
+      initThemeToggle();
     });
   } else {
     initNavReveal();
     initBurger();
+    initThemeToggle();
   }
 })();

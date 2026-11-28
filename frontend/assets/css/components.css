@@ -41,12 +41,12 @@
 .btn-secondary {
   background: transparent;
   color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--border-strong);
 }
 
 .btn-secondary:hover,
 .btn-secondary:focus-visible {
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: var(--text-secondary);
   color: var(--accent);
   transform: scale(1.05);
 }
@@ -68,14 +68,14 @@
 
 .btn-whatsapp {
   background: transparent;
-  color: #FFFFFF;
-  border: 1px solid #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
 }
 
 .btn-whatsapp:hover,
 .btn-whatsapp:focus-visible {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
   color: var(--bg-primary);
   transform: scale(1.05);
 }
